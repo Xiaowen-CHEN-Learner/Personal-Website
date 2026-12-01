@@ -5,6 +5,7 @@ Install playwright and its Chromium browser to run; no server dependency.
 """
 from __future__ import annotations
 import argparse
+import base64
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -29,7 +30,14 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
     report = {'scope': f'new homepage via {mode}; external links and legacy archive not visited', 'viewports': []}
     html = (ROOT / 'index.html').read_text(encoding='utf-8')
     css = (ROOT / 'assets/portfolio.css').read_text(encoding='utf-8')
-    memory_html = html.replace('<link rel="stylesheet" href="assets/portfolio.css">', '<style>' + css + '</style>')
+    memory_html = html
+    if in_memory:
+        for font in (ROOT / 'assets/type').glob('*.woff2'):
+            payload = base64.b64encode(font.read_bytes()).decode('ascii')
+            css = css.replace(f'type/{font.name}', 'data:font/woff2;base64,' + payload)
+        chart = base64.b64encode((ROOT / 'assets/treasury-returns.png').read_bytes()).decode('ascii')
+        memory_html = memory_html.replace('src="assets/treasury-returns.png"', f'src="data:image/png;base64,{chart}"')
+        memory_html = memory_html.replace('<link rel="stylesheet" href="assets/portfolio.css">', '<style>' + css + '</style>')
     def load(page):
         if in_memory:
             page.set_content(memory_html, wait_until='load')
@@ -49,7 +57,7 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                     page = context.new_page()
                     errors, external = [], []
                     page.on('pageerror', lambda e: errors.append(str(e)))
-                    page.on('request', lambda r: external.append(r.url) if urlsplit(r.url).hostname != '127.0.0.1' else None)
+                    page.on('request', lambda r: external.append(r.url) if urlsplit(r.url).scheme in ('http', 'https') and urlsplit(r.url).hostname != '127.0.0.1' else None)
                     load(page)
                     assert page.locator('h1').count() == 1, 'Expected one main heading'
                     cards = page.locator('#work .project-card')
@@ -70,16 +78,18 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                     assert page.locator('main').evaluate('(e) => e === document.activeElement'), 'Skip link did not focus main'
                     page.get_by_role('link', name='Selected work', exact=True).click()
                     assert page.url.endswith('#work'), 'Work navigation failed'
-                    page.get_by_role('link', name='About', exact=True).click()
-                    assert page.url.endswith('#about'), 'About navigation failed'
+                    page.get_by_role('link', name='Experience', exact=True).click()
+                    assert page.url.endswith('#about'), 'Experience navigation failed'
                     page.get_by_role('link', name='Contact', exact=True).click()
                     assert page.url.endswith('#contact'), 'Contact navigation failed'
-                    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(7, 11, 18)', 'Stylesheet not applied'
+                    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(248, 247, 242)', 'Stylesheet not applied'
+                    assert page.locator('.chart').evaluate('(img) => img.complete && img.naturalWidth > 0'), 'Chart did not load'
+                    assert page.evaluate("document.fonts.check('20px \"Instrument Serif\"')"), 'Display font did not load'
                     assert not errors, errors
                     assert not external, f'Unexpected remote resource requests: {external}'
                     page.evaluate('document.activeElement.blur(); window.scrollTo(0, 0)')
                     page.screenshot(path=str(output / f'homepage-{width}.png'), full_page=True)
-                    report['viewports'].append({'width': width, 'height': height, 'checks': 11 if in_memory else 12, 'result': 'passed'})
+                    report['viewports'].append({'width': width, 'height': height, 'result': 'passed'})
                     context.close()
                 context = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
                 page = context.new_page()
@@ -91,6 +101,10 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                 summary.focus()
                 page.keyboard.press('Enter')
                 assert page.locator('#work .project-card:visible').count() == 11
+                for archive in page.locator('.report-track').all():
+                    archive.locator('summary').focus()
+                    page.keyboard.press('Enter')
+                assert page.locator('.report:visible').count() == 17
                 report['no_javascript'] = 'six featured projects visible, five more reachable by keyboard'
                 context.close()
             finally:

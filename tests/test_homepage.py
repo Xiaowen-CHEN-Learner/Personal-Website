@@ -1,6 +1,7 @@
 """Dependency-free checks of the new homepage; not an external-link audit."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 from urllib.parse import urlsplit
 
@@ -58,7 +59,18 @@ class HomepageTests(unittest.TestCase):
     def test_no_external_runtime_dependencies(self):
         self.assertEqual(self.page.select('script'), [])
         self.assertNotIn('@import', self.css)
-        self.assertNotIn('url(', self.css)
+        for resource in re.findall(r'url\("([^"]+)"\)', self.css):
+            self.assertFalse(urlsplit(resource).scheme)
+            self.assertFalse(urlsplit(resource).netloc)
+            self.assertTrue((ROOT / 'assets' / resource).is_file())
+        for image in self.page.select('img'):
+            self.assertTrue(image.get('alt'))
+            self.assertTrue((ROOT / image['src']).is_file())
+    def test_resume_is_public_and_linked(self):
+        resumes = {a['href'] for a in self.page.select('a') if a.get('href', '').startswith('assets/') and a['href'].endswith('.pdf')}
+        self.assertEqual(resumes, {'assets/Xavier-Chen-Resume.pdf'})
+        for path in resumes:
+            self.assertTrue((ROOT / path).read_bytes().startswith(b'%PDF-'))
     def test_metadata(self):
         meta = self.page.select('meta')
         self.assertTrue(any(a.get('name') == 'viewport' for a in meta))

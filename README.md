@@ -8,13 +8,13 @@ A portfolio of fixed-income research, equity analysis, FP&A cases and interactiv
 
 ## What is here
 
-Selected work follows the introduction. It opens with the graded 2-year Treasury call, the TIC Industry Dashboard and the FP&A implementation case, followed by the interactive investor’s guide, the future-of-work scenarios and a sample Newsroom.AI desk brief. Five earlier projects expand under **More finance projects**. Featured Fordham presentations, all 17 reports and the writing archive remain accessible from the homepage.
+The homepage provides a one-page résumé, a chart of the Fordham Treasury group’s cumulative model returns, and three hiring-team work samples in fixed income, equity research and FP&A. It also links to eight additional projects, experience and education, three featured reports and the full 17-presentation archive. Report lists and additional projects expand with native keyboard-accessible controls.
 
 `library.html` preserves the previous research-library homepage byte-for-byte, including its existing article index. Archived statements and figures retain their original dates and were not revalidated in this update. The earlier `Personal website/` version is also retained.
 
 ## Tech stack
 
-Semantic HTML and a local CSS file. The dark theme uses CSS gradients, system fonts, and one reduced-motion-aware keyframe animation; the homepage needs no JavaScript, external fonts, analytics, build step, or backend. The legacy writing archive has its original JavaScript and external resources.
+The homepage uses semantic HTML and local CSS. Instrument Serif and Source Sans 3 are self-hosted under the SIL Open Font License in `assets/type/`. The Treasury chart uses the weekly returns from the [graded call](https://github.com/Xiaowen-CHEN-Learner/Headhunt_FixedIncome/blob/main/TRACK_RECORD.md#2-buy-the-2-year-treasury-note-at-474), including zero at inception. The résumé PDF and chart are static assets. The homepage runs without a build step or JavaScript.
 
 ## Installation and usage
 
