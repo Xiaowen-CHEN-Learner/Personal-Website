@@ -35,8 +35,9 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
         for font in (ROOT / 'assets/type').glob('*.woff2'):
             payload = base64.b64encode(font.read_bytes()).decode('ascii')
             css = css.replace(f'type/{font.name}', 'data:font/woff2;base64,' + payload)
-        chart = base64.b64encode((ROOT / 'assets/treasury-returns.png').read_bytes()).decode('ascii')
-        memory_html = memory_html.replace('src="assets/treasury-returns.png"', f'src="data:image/png;base64,{chart}"')
+        for name, mime in (('treasury-returns.png', 'image/png'), ('new-york.webp', 'image/webp'), ('hong-kong.webp', 'image/webp')):
+            encoded = base64.b64encode((ROOT / 'assets' / name).read_bytes()).decode('ascii')
+            memory_html = memory_html.replace(f'src="assets/{name}"', f'src="data:{mime};base64,{encoded}"')
         memory_html = memory_html.replace('<link rel="stylesheet" href="assets/portfolio.css">', '<style>' + css + '</style>')
     def load(page):
         if in_memory:
@@ -62,6 +63,12 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                     assert page.locator('h1').count() == 1, 'Expected one main heading'
                     cards = page.locator('#work .project-card')
                     assert cards.count() == 11, 'Expected eleven project cards'
+                    # Check every focus, then expose all projects to verify their destinations.
+                    for key, count in (('featured', 3), ('investments', 7), ('fpa', 1), ('tools', 4), ('all', 11)):
+                        page.locator(f'label:has(#filter-{key})').click()
+                        assert page.locator('#work .project-card:visible').count() == count, f'Incorrect {key} project count'
+                    for city in page.locator('.city img').all():
+                        assert city.evaluate('(img) => img.complete && img.naturalWidth > 0'), 'City photograph missing'
                     for card, link_name, href in (
                         (cards.nth(0), 'Read the graded call', 'https://github.com/Xiaowen-CHEN-Learner/Headhunt_FixedIncome/blob/main/TRACK_RECORD.md#2-buy-the-2-year-treasury-note-at-474'),
                         (cards.nth(1), 'Open dashboard', 'https://xiaowen-chen-learner.github.io/TIC-Dashboard/'),
@@ -72,6 +79,8 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                     ):
                         assert card.get_by_role('link', name=link_name, exact=True).get_attribute('href') == href
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), f'Horizontal overflow at {width}px'
+                    page.goto('about:blank')
+                    load(page)
                     page.keyboard.press('Tab')
                     assert page.locator('.skip-link').evaluate('(e) => e === document.activeElement'), 'Skip link is not first focus target'
                     page.keyboard.press('Enter')
@@ -82,7 +91,7 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                     assert page.url.endswith('#about'), 'Experience navigation failed'
                     page.get_by_role('link', name='Contact', exact=True).click()
                     assert page.url.endswith('#contact'), 'Contact navigation failed'
-                    assert page.evaluate("getComputedStyle(document.body).backgroundColor") == 'rgb(248, 247, 242)', 'Stylesheet not applied'
+                    assert page.locator('.hero-inner').evaluate("node => getComputedStyle(node).display === 'grid'"), 'Hero layout missing'
                     assert page.locator('.chart').evaluate('(img) => img.complete && img.naturalWidth > 0'), 'Chart did not load'
                     assert page.evaluate("document.fonts.check('20px \"Instrument Serif\"')"), 'Display font did not load'
                     assert not errors, errors
@@ -96,16 +105,20 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                 load(page)
                 assert page.locator('.project-card').count() == 11, 'No-JavaScript content missing'
                 page.get_by_role('link', name='Contact via LinkedIn', exact=True).wait_for(state='visible')
-                assert page.locator('#work .project-card:visible').count() == 6
-                summary = page.locator('#work details summary')
-                summary.focus()
-                page.keyboard.press('Enter')
+                assert page.locator('#work .project-card:visible').count() == 3
+                page.locator('#filter-featured').focus()
+                page.keyboard.press('ArrowRight')
+                assert page.locator('#filter-investments').is_checked()
+                assert page.locator('#work .project-card:visible').count() == 7
+                page.keyboard.press('ArrowLeft')
+                page.keyboard.press('ArrowLeft')
+                assert page.locator('#filter-all').is_checked()
                 assert page.locator('#work .project-card:visible').count() == 11
                 for archive in page.locator('.report-track').all():
                     archive.locator('summary').focus()
                     page.keyboard.press('Enter')
                 assert page.locator('.report:visible').count() == 17
-                report['no_javascript'] = 'six featured projects visible, five more reachable by keyboard'
+                report['no_javascript'] = 'all eleven projects reachable with keyboard filters'
                 context.close()
             finally:
                 browser.close()

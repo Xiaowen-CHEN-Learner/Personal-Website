@@ -8,7 +8,7 @@ A portfolio of fixed-income research, equity analysis, FP&A cases and interactiv
 
 ## What is here
 
-The homepage provides a one-page résumé, a chart of the Fordham Treasury group’s cumulative model returns, and three hiring-team work samples in fixed income, equity research and FP&A. It also links to eight additional projects, experience and education, three featured reports and the full 17-presentation archive. Report lists and additional projects expand with native keyboard-accessible controls.
+The homepage provides a one-page résumé, a chart of the Fordham Treasury group’s cumulative model returns, and three hiring-team work samples in fixed income, equity research and FP&A. It also links to eight additional projects, experience and education, three featured reports and the full 17-presentation archive. Use the keyboard-accessible project filters to browse all eleven samples by focus. The course report lists expand in place.
 
 `library.html` preserves the previous research-library homepage byte-for-byte, including its existing article index. Archived statements and figures retain their original dates and were not revalidated in this update. The earlier `Personal website/` version is also retained.
 
@@ -35,7 +35,7 @@ python -m playwright install chromium
 python tools/check_browser.py
 ```
 
-The structural tests also verify that the research section lists exactly 17 report links, each a space-free URL to a PDF in the research repository. The browser script tests the homepage at 320, 390, 768, and 1440 pixels, checks keyboard navigation and horizontal overflow, and captures full-page screenshots. It also checks that project cards and contact information remain visible without JavaScript.
+The structural tests also verify that the research section lists exactly 17 report links, each a space-free URL to a PDF in the research repository. The browser script tests the homepage at 320, 390, 768, and 1440 pixels, checks keyboard navigation and horizontal overflow, and captures full-page screenshots. It also checks each filter, the keyboard-only path to all eleven samples and the report archive without JavaScript.
 
 Open **Actions → Portfolio checks → a completed run → portfolio-browser-evidence** for its screenshots and JSON report. Artifacts are retained for 30 days. The badge reflects actual workflow status, not a static claim of success.
 
