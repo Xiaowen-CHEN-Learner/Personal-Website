@@ -52,6 +52,7 @@ h1 { margin: 14px 0 7px; font-size: clamp(70px, 7.6vw, 108px); letter-spacing: -
 .availability span { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 .actions { flex-wrap: wrap; gap: 10px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 10px 17px; border: 1px solid transparent; border-radius: 3px; font-size: 15px; font-weight: 650; text-decoration: none; }
+.email-link { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 6px; font-size: 15px; font-weight: 600; }
 .button:hover { text-decoration: none; }
 .primary { background: var(--green); color: white; }
 .primary:hover { background: #0a4235; }

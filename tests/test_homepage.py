@@ -55,7 +55,7 @@ class HomepageTests(unittest.TestCase):
             href = a.get('href', '')
             self.assertTrue(href)
             self.assertNotIn(href, ('#', 'https://example.com'))
-            self.assertIn(urlsplit(href).scheme, ('', 'https'))
+            self.assertIn(urlsplit(href).scheme, ('', 'https', 'mailto'))
     def test_no_external_runtime_dependencies(self):
         self.assertEqual(self.page.select('script'), [])
         self.assertNotIn('@import', self.css)
@@ -80,8 +80,9 @@ class HomepageTests(unittest.TestCase):
         self.assertIn(':focus-visible', self.css)
     def test_archive_navigation_retained(self):
         self.assertTrue(any(a.get('href') == 'library.html' for a in self.page.select('a')))
-    def test_no_email_or_telephone_publication(self):
-        self.assertFalse(any(a.get('href', '').startswith(('mailto:', 'tel:')) for a in self.page.select('a')))
+    def test_contact_links_use_fordham_email(self):
+        contacts = [a['href'] for a in self.page.select('a') if a['href'].startswith(('mailto:', 'tel:'))]
+        self.assertEqual(set(contacts), {'mailto:xc57@fordham.edu'})
     def test_research_project_section(self):
         ids = {a['id'] for _, a in self.page.elements if 'id' in a}
         self.assertIn('research', ids)
