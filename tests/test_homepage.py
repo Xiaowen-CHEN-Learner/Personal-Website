@@ -46,9 +46,9 @@ class HomepageTests(unittest.TestCase):
         css = [a['href'] for a in links if a.get('rel') == 'stylesheet']
         self.assertEqual(css, ['assets/portfolio.css'])
         self.assertTrue((ROOT / css[0]).is_file())
-    def test_six_featured_projects(self):
+    def test_eight_featured_projects(self):
         cards = [a for a in self.page.select('article') if a.get('class') == 'project-card']
-        self.assertEqual(len(cards), 6)
+        self.assertEqual(len(cards), 8)
     def test_no_placeholder_or_unsafe_links(self):
         for a in self.page.select('a'):
             href = a.get('href', '')
@@ -82,7 +82,7 @@ class HomepageTests(unittest.TestCase):
         self.assertEqual(len(rows), 17)
         self.assertTrue(any(a.get('href') == repo for a in self.page.select('a')))
     def test_truthful_project_statuses(self):
-        for phrase in ('synthetic inputs', 'not a deployed AI service', 'hypothetical $1 million', 'Expected December 2027', 'not investment advice'):
+        for phrase in ('hypothetical 2-year note', 'synthetic case', 'not a deployed AI service', 'hypothetical $1 million', 'Expected December 2027', 'not investment advice'):
             self.assertIn(phrase, self.text)
 
 if __name__ == '__main__':

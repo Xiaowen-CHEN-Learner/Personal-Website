@@ -52,7 +52,14 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                     page.on('request', lambda r: external.append(r.url) if urlsplit(r.url).hostname != '127.0.0.1' else None)
                     load(page)
                     assert page.locator('h1').count() == 1, 'Expected one main heading'
-                    assert page.locator('.project-card').count() == 6, 'Expected six project cards'
+                    cards = page.locator('#work .project-card')
+                    assert cards.count() == 8, 'Expected eight project cards'
+                    for card, link_name, href in (
+                        (cards.nth(0), 'Read the graded call', 'https://github.com/Xiaowen-CHEN-Learner/Headhunt_FixedIncome/blob/main/TRACK_RECORD.md#2-buy-the-2-year-treasury-note-at-474'),
+                        (cards.nth(1), 'Open dashboard', 'https://xiaowen-chen-learner.github.io/TIC-Dashboard/'),
+                        (cards.nth(2), 'Read the case', 'https://github.com/Xiaowen-CHEN-Learner/AI-for-Finance-Department/blob/main/examples/ai-implementation-business-case/README.md'),
+                    ):
+                        assert card.get_by_role('link', name=link_name, exact=True).get_attribute('href') == href
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), f'Horizontal overflow at {width}px'
                     page.keyboard.press('Tab')
                     assert page.locator('.skip-link').evaluate('(e) => e === document.activeElement'), 'Skip link is not first focus target'
@@ -74,9 +81,9 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                 context = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
                 page = context.new_page()
                 load(page)
-                assert page.locator('.project-card').count() == 6, 'No-JavaScript content missing'
+                assert page.locator('.project-card').count() == 8, 'No-JavaScript content missing'
                 page.get_by_role('link', name='Contact via LinkedIn', exact=True).wait_for(state='visible')
-                report['no_javascript'] = 'six project cards and contact link visible'
+                report['no_javascript'] = 'eight project cards and contact link visible'
                 context.close()
             finally:
                 browser.close()
