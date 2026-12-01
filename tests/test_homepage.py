@@ -46,9 +46,9 @@ class HomepageTests(unittest.TestCase):
         css = [a['href'] for a in links if a.get('rel') == 'stylesheet']
         self.assertEqual(css, ['assets/portfolio.css'])
         self.assertTrue((ROOT / css[0]).is_file())
-    def test_eight_featured_projects(self):
+    def test_selected_work_projects(self):
         cards = [a for a in self.page.select('article') if a.get('class') == 'project-card']
-        self.assertEqual(len(cards), 8)
+        self.assertEqual(len(cards), 11)
     def test_no_placeholder_or_unsafe_links(self):
         for a in self.page.select('a'):
             href = a.get('href', '')

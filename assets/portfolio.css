@@ -106,6 +106,24 @@ dd span{font-weight:400;color:var(--muted)}
 .more-work a{font-weight:600;color:var(--ink)}
 /* project cards */
 .project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.other-projects {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.other-projects summary {
+  width: fit-content;
+  padding: 14px 0;
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.other-projects summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.other-projects[open] summary {
+  margin-bottom: 8px;
+}
 .project-card{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;background:var(--panel2);transition:border-color .2s,transform .2s}
 .project-card:hover{border-color:var(--accent2);transform:translateY(-2px)}
 .card-top{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;margin-bottom:24px}

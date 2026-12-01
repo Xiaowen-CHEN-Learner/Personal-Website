@@ -53,11 +53,14 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                     load(page)
                     assert page.locator('h1').count() == 1, 'Expected one main heading'
                     cards = page.locator('#work .project-card')
-                    assert cards.count() == 8, 'Expected eight project cards'
+                    assert cards.count() == 11, 'Expected eleven project cards'
                     for card, link_name, href in (
                         (cards.nth(0), 'Read the graded call', 'https://github.com/Xiaowen-CHEN-Learner/Headhunt_FixedIncome/blob/main/TRACK_RECORD.md#2-buy-the-2-year-treasury-note-at-474'),
                         (cards.nth(1), 'Open dashboard', 'https://xiaowen-chen-learner.github.io/TIC-Dashboard/'),
                         (cards.nth(2), 'Read the case', 'https://github.com/Xiaowen-CHEN-Learner/AI-for-Finance-Department/blob/main/examples/ai-implementation-business-case/README.md'),
+                        (cards.nth(3), 'Open the reader’s guide', 'https://xiaowen-chen-learner.github.io/the-investor-who-learned-to-subtract-interactive-guide/'),
+                        (cards.nth(4), 'Explore the scenarios', 'https://xiaowen-chen-learner.github.io/future-job-market/'),
+                        (cards.nth(5), 'Read a sample brief', 'https://github.com/Xiaowen-CHEN-Learner/Newsroom.AI/blob/main/examples/2026-11-03/desk-brief_chatgpt.pdf'),
                     ):
                         assert card.get_by_role('link', name=link_name, exact=True).get_attribute('href') == href
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), f'Horizontal overflow at {width}px'
@@ -81,9 +84,14 @@ def run(executable: str | None, output: Path, in_memory: bool = False) -> dict:
                 context = browser.new_context(java_script_enabled=False, viewport={'width': 390, 'height': 844})
                 page = context.new_page()
                 load(page)
-                assert page.locator('.project-card').count() == 8, 'No-JavaScript content missing'
+                assert page.locator('.project-card').count() == 11, 'No-JavaScript content missing'
                 page.get_by_role('link', name='Contact via LinkedIn', exact=True).wait_for(state='visible')
-                report['no_javascript'] = 'eight project cards and contact link visible'
+                assert page.locator('#work .project-card:visible').count() == 6
+                summary = page.locator('#work details summary')
+                summary.focus()
+                page.keyboard.press('Enter')
+                assert page.locator('#work .project-card:visible').count() == 11
+                report['no_javascript'] = 'six featured projects visible, five more reachable by keyboard'
                 context.close()
             finally:
                 browser.close()

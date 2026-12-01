@@ -1,6 +1,6 @@
-# Xavier Chen — AI-Driven Investment Research
+# Xavier Chen — Investment Research and FP&A
 
-A research-focused portfolio built around the [Fordham research project 2026–2027](https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027): 17 weekly reports across two tracks (Financial Markets and Investment with AI), plus the repositories, notebooks, and tools behind them.
+A portfolio of fixed-income research, equity analysis, FP&A cases and interactive tools. The [Fordham research project 2026–2027](https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027) contains 17 reports across two tracks, Financial Markets and Investment with AI.
 
 [![Portfolio checks](https://github.com/Xiaowen-CHEN-Learner/Personal-Website/actions/workflows/portfolio-checks.yml/badge.svg)](https://github.com/Xiaowen-CHEN-Learner/Personal-Website/actions/workflows/portfolio-checks.yml)
 
@@ -8,7 +8,7 @@ A research-focused portfolio built around the [Fordham research project 2026–2
 
 ## What is here
 
-The homepage opens with a short hero, a scrolling topic ticker, and three featured reports (NEWSROOM.md pipeline, Claude-assisted uranium thesis, 2-year Treasury final project). A six-step "Prompt → System → Decision" grid links each AI capability to the report where it was built. All 17 reports appear as compact tiles by track; hovering or focusing a tile reveals a one-line brief. Eight project cards follow. The first row links to the graded 2-year Treasury call, the TIC Industry Dashboard and the FP&A implementation case.
+Selected work follows the introduction. It opens with the graded 2-year Treasury call, the TIC Industry Dashboard and the FP&A implementation case, followed by the interactive investor’s guide, the future-of-work scenarios and a sample Newsroom.AI desk brief. Five earlier projects expand under **More finance projects**. Featured Fordham presentations, all 17 reports and the writing archive remain accessible from the homepage.
 
 `library.html` preserves the previous research-library homepage byte-for-byte, including its existing article index. Archived statements and figures retain their original dates and were not revalidated in this update. The earlier `Personal website/` version is also retained.
 
@@ -44,7 +44,7 @@ Open **Actions → Portfolio checks → a completed run → portfolio-browser-ev
 ## Repository structure
 
 ```text
-index.html                     Research-focused homepage (17 report links + 8 project cards)
+index.html                     Research-focused homepage (17 report links + 11 project cards)
 assets/portfolio.css           Responsive styles and print/reduced-motion rules
 library.html                   Preserved earlier writing archive
 Personal website/              Earlier HTML iteration
