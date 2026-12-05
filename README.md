@@ -1,22 +1,18 @@
-# Xavier Chen — Investment Research and FP&A
+# Xavier Chen | Investment research and FP&A
 
-A portfolio of fixed-income research, equity analysis, FP&A cases and interactive tools. The [Fordham research project 2026–2027](https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027) contains 17 reports across two tracks, Financial Markets and Investment with AI.
+[Portfolio website](https://xiaowen-chen-learner.github.io/Personal-Website/) · [LinkedIn](https://www.linkedin.com/in/xiaowen-chen/) · [GitHub](https://github.com/Xiaowen-CHEN-Learner)
 
-[![Portfolio checks](https://github.com/Xiaowen-CHEN-Learner/Personal-Website/actions/workflows/portfolio-checks.yml/badge.svg)](https://github.com/Xiaowen-CHEN-Learner/Personal-Website/actions/workflows/portfolio-checks.yml)
+I worked in audit and group FP&A in Hong Kong before moving to New York to study finance at Fordham. I’m a graduate research assistant at Gabelli and I’m looking for a summer 2027 internship in fixed income, equity research or FP&A.
 
-**[Portfolio website](https://xiaowen-chen-learner.github.io/Personal-Website/)** · **[LinkedIn](https://www.linkedin.com/in/xiaowen-chen/)** · **[GitHub](https://github.com/Xiaowen-CHEN-Learner)**
+## Three projects to start with
 
-## What is here
+- **Would a 2-year Treasury beat bills?** Our Fordham group tracked a hypothetical note for six weeks. It returned 0.65%, including 0.54 percentage points of carry. Bills earned 0.48% over the same period. The homepage chart starts at zero and plots the weekly results. [Read the graded call](https://github.com/Xiaowen-CHEN-Learner/Headhunt_FixedIncome/blob/main/TRACK_RECORD.md#2-buy-the-2-year-treasury-note-at-474).
+- **How do testing companies measure profit?** I checked the source figures for the November 24 snapshot of a dashboard covering seven testing, inspection and certification companies. You can compare five years of results and see where the companies use different definitions of profit. [Compare the companies](https://xiaowen-chen-learner.github.io/TIC-Dashboard/).
+- **When does finance automation pay back?** I modeled an $18,000 investment for a fictional finance team. Payback stretches from 10.5 to 25.1 months if fewer hours come off the supplier’s bill. [Read the case and its assumptions](https://github.com/Xiaowen-CHEN-Learner/AI-for-Finance-Department/blob/main/examples/ai-implementation-business-case/README.md).
 
-The homepage provides a one-page résumé, a chart of the Fordham Treasury group’s cumulative model returns, and three hiring-team work samples in fixed income, equity research and FP&A. It also links to eight additional projects, experience and education, three featured reports and the full 17-presentation archive. Use the keyboard-accessible project filters to browse all eleven samples by focus. The course report lists expand in place.
+The homepage also has my one-page résumé and eight more projects. Use the filters to find the work that interests you. The [Fordham research collection](https://github.com/Xiaowen-CHEN-Learner/Fordham-research-project-2026-2027) has 17 presentations from Financial Markets and Investment with AI. Group presentations list the authors on the cover.
 
-`library.html` preserves the previous research-library homepage byte-for-byte, including its existing article index. Archived statements and figures retain their original dates and were not revalidated in this update. The earlier `Personal website/` version is also retained.
-
-## Tech stack
-
-The homepage uses semantic HTML and local CSS. Instrument Serif and Source Sans 3 are self-hosted under the SIL Open Font License in `assets/type/`. The Treasury chart uses the weekly returns from the [graded call](https://github.com/Xiaowen-CHEN-Learner/Headhunt_FixedIncome/blob/main/TRACK_RECORD.md#2-buy-the-2-year-treasury-note-at-474), including zero at inception. The résumé PDF and chart are static assets. The homepage runs without a build step or JavaScript.
-
-## Installation and usage
+## Run the site locally
 
 ```bash
 git clone https://github.com/Xiaowen-CHEN-Learner/Personal-Website.git
@@ -24,9 +20,18 @@ cd Personal-Website
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000/`. Use the selected-work cards to open project repositories, or choose Writing archive for the earlier article index. The GitHub Pages project path and repository name have not changed.
+Open `http://localhost:8000/`. The homepage uses HTML, CSS and local assets, so it runs without JavaScript or a build step.
 
-## Tests and visual evidence
+| Path | Contents |
+| --- | --- |
+| `index.html` | Portfolio, project filters, résumé link and course reports |
+| `assets/` | Styles, photos, Treasury chart and résumé PDF. Instrument Serif and Source Sans 3 are self-hosted under the SIL Open Font License in `assets/type/`. |
+| `library.html` | Earlier writing archive. Articles and figures retain their original dates. |
+| `Personal website/` | An earlier version of the homepage |
+
+## Check a change
+
+[![Portfolio checks](https://github.com/Xiaowen-CHEN-Learner/Personal-Website/actions/workflows/portfolio-checks.yml/badge.svg)](https://github.com/Xiaowen-CHEN-Learner/Personal-Website/actions/workflows/portfolio-checks.yml)
 
 ```bash
 python -m unittest discover -s tests -v
@@ -35,32 +40,16 @@ python -m playwright install chromium
 python tools/check_browser.py
 ```
 
-The structural tests also verify that the research section lists exactly 17 report links, each a space-free URL to a PDF in the research repository. The browser script tests the homepage at 320, 390, 768, and 1440 pixels, checks keyboard navigation and horizontal overflow, and captures full-page screenshots. It also checks each filter, the keyboard-only path to all eleven samples and the report archive without JavaScript.
+The tests check project counts, local assets and the links to all 17 course PDFs. The browser checks exercise the filters and keyboard navigation at widths from 320 to 1440 pixels, including a pass with JavaScript disabled. They check for horizontal overflow and save screenshots. GitHub Actions keeps the screenshots and JSON report in the `portfolio-browser-evidence` artifact for 30 days. [Test scope and local results](docs/PORTFOLIO_VALIDATION.md).
 
-Open **Actions → Portfolio checks → a completed run → portfolio-browser-evidence** for its screenshots and JSON report. Artifacts are retained for 30 days. The badge reflects actual workflow status, not a static claim of success.
+## Profile setup
 
-[Validation scope and local results](docs/PORTFOLIO_VALIDATION.md). Tests do not establish full accessibility compliance, correctness of investment research, or the availability of external destinations.
+[Draft profile README](docs/PROFILE_README.md) · [Project README template](docs/PROJECT_README_TEMPLATE.md) · [Account setup instructions](docs/FINISH_GITHUB_SETUP.md)
 
-## Repository structure
+`tools/finish_github_setup.py` previews profile changes by default. Its `--apply` option requires an authenticated GitHub CLI.
 
-```text
-index.html                     Research-focused homepage (17 report links + 11 project cards)
-assets/portfolio.css           Responsive styles and print/reduced-motion rules
-library.html                   Preserved earlier writing archive
-Personal website/              Earlier HTML iteration
-tests/test_homepage.py         Homepage structural checks
-tools/check_browser.py         Chromium checks and screenshot generation
-docs/PORTFOLIO_VALIDATION.md    Scope, results, and limitations
-```
+## Feedback and credits
 
-## Profile setup and reusable documentation
+To report a site issue, include the page, browser, window width and steps that reproduce it. Please keep credentials, confidential information and restricted datasets out of public issues.
 
-[Prepared profile README](docs/PROFILE_README.md) · [Project README template](docs/PROJECT_README_TEMPLATE.md) · [Account setup instructions](docs/FINISH_GITHUB_SETUP.md)
-
-The existing `tools/finish_github_setup.py` previews changes by default and requires your own authenticated GitHub CLI for `--apply`. This website update does not apply account settings, create a profile repository, or change pins, photos, topics, repository names, visibility, or licenses.
-
-## Contributing and attribution
-
-Open an issue with the affected page, browser, viewport, and reproduction steps. Do not upload credentials, confidential information, or restricted datasets. Code and documentation include AI-assisted work; personal background is supplied by Xavier Chen, and research credit belongs with each linked project.
-
-No project-wide license has been added. Third-party content retains its own rights and restrictions. Educational research only, not investment advice.
+I used AI to help with code and research. Each project credits its contributors. The research is educational and does not constitute investment advice. Third-party materials have their own reuse terms. This repository has no project-wide license.
